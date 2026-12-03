@@ -6,7 +6,7 @@ contents:
   packages:
     - wolfi-baselayout
     - ca-certificates-bundle
-    - bash=5.2.37-r0
+    - bash=5.3-r15
     - curl>=8.12.1
     - git~2.56
     - jq<2
