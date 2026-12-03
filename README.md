@@ -30,3 +30,25 @@ It opened two pull requests.
 - [Update curl APK package to v8.23.0-r5](https://github.com/msasaki666/renovate-apko-reproduction/pull/2) changes `curl=8.12.1-r0` to `curl=8.23.0-r5` in `curl/apko.yaml`. The lock records `curl` `8.23.0-r5` and `libcurl-openssl4` `8.23.0-r5` for both architectures. It drops `openssl-3.6-libcrypto` and `openssl-3.6-libssl` at `3.6.5-r7`, and adds `nghttp3` `1.19.0-r1` and `ngtcp2` `1.26.0-r1`, for both architectures.
 
 An earlier build ran `apko lock apko.yaml` with the working directory set to `curl`, so `config.name` in the curl lock changed from `curl/apko.yaml` to `apko.yaml`. That was fixed in [`7f36b86`](https://github.com/msasaki666/renovate/commit/7f36b86444). After the fix, [this run](https://github.com/msasaki666/renovate-apko-reproduction/actions/runs/47033708978) rebuilt PR #2 from fork commit `ddea5b5`, and the curl lock keeps `config.name: curl/apko.yaml`.
+
+## Scenarios
+
+Each directory is a separate `apko.yaml`. `generate-locks` runs apko 1.5.3 and commits `apko.lock.json` where the command succeeds. `no-lock` is the exception. It has no lock file. The Actual column says what those runs showed.
+
+| Scenario | What it covers | Expected result | Actual result |
+| --- | --- | --- | --- |
+| `apko.yaml`, `curl/apko.yaml` | Wolfi pins and an existing lock. Already exercised by the run above. | Pin and lock both move, for `x86_64` and `aarch64`. | Seen in PR 1 and PR 2. |
+| `tagged` | `curl=8.12.1-r0@wolfi` with a matching `@wolfi` repository entry. | The update keeps the `@wolfi` suffix. The lock records `curl` `8.23.0-r5` or newer for both architectures. `config.name` stays `tagged/apko.yaml`. | Not run yet. |
+| `multi-repo` | Alpine v3.21 `main` and `community`, and every public key from Alpine 3.21 `alpine-keys`. `curl` is pinned to `8.14.1-r0`. | Renovate sees both repository URLs. The pin moves forward. The lock lists `curl` for both architectures. | Not run yet. `apko lock` succeeds only if `8.14.1-r0` is still in the v3.21 index. |
+| `alpine` | Alpine v3.21 `main`, with packages `alpine-baselayout`, `alpine-keys`, and `busybox=1.37.0-r0`. | The pin moves to the current `busybox` in v3.21 main. The lock contains `alpine-baselayout`, `alpine-keys`, and `busybox` for both architectures. | Not run yet. Same index constraint as `multi-repo`. The current aports pkgrel on 3.21-stable is `1.37.0-r15`. |
+| `no-lock` | `git=2.47.1-r0` and no `apko.lock.json`. | Renovate updates the pin and does not create a lock. The log says `No no-lock/apko.lock.json found`. | Not run yet. |
+| `lockfile-maintenance` | `wolfi-baselayout=20230201-r18`, with `lockFileMaintenance` enabled and schedule `at any time`. | A version-update PR bumps the pin and rewrites the lock. A maintenance PR appears only when `apko lock` changes the fresh lock without editing the pin. | Not run yet. |
+| `min-age` | `ca-certificates-bundle=20241121-r1` with `minimumReleaseAge` of `365 days`. | The pin moves to the newest release that is at least 365 days old, not to a younger release such as `20261020-r1`. The lock still moves unversioned `wolfi-baselayout` and other transitive packages to the newest versions. | Not run yet. |
+| `nested/deep` | `bash=5.2.37-r30`, two directories down. | The pin moves to `5.3-r15` or newer for both architectures. `config.name` in the new lock stays `nested/deep/apko.yaml`. | Not run yet. |
+
+Skipped:
+
+- Local repository tags. A `@local` path needs a directory of signed packages. The manager classifies that tag as `local-dependency` and does not propose an update, so a lock would not produce a pin change. Building that package directory is a separate project.
+- `archs` omitted. `apko lock` itself requests Wolfi `x86` and gets a 404.
+- `include`. Left for a later pass.
+
