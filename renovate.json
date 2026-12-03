@@ -6,17 +6,54 @@
   "prHourlyLimit": 0,
   "lockFileMaintenance": {
     "enabled": true,
-    "schedule": ["at any time"]
+    "schedule": [
+      "at any time"
+    ]
   },
   "packageRules": [
     {
-      "matchFileNames": ["min-age/apko.yaml"],
+      "matchFileNames": [
+        "min-age/apko.yaml"
+      ],
       "groupName": "min-age",
       "minimumReleaseAge": "30 days"
     },
     {
-      "matchFileNames": ["range-pin/apko.yaml"],
+      "matchFileNames": [
+        "range-pin/apko.yaml"
+      ],
       "rangeStrategy": "pin"
+    },
+    {
+      "matchFileNames": [
+        "dockerfile-range-pin/Dockerfile",
+        "dockerfile-apk-pin/Dockerfile"
+      ],
+      "matchDatasources": [
+        "apk"
+      ],
+      "registryUrls": [
+        "https://packages.wolfi.dev/os?arch=x86_64"
+      ]
+    },
+    {
+      "matchFileNames": [
+        "dockerfile-range-pin/Dockerfile"
+      ],
+      "matchDatasources": [
+        "apk"
+      ],
+      "rangeStrategy": "pin"
+    },
+    {
+      "matchFileNames": [
+        "dockerfile-range-pin/Dockerfile",
+        "dockerfile-apk-pin/Dockerfile"
+      ],
+      "matchDatasources": [
+        "docker"
+      ],
+      "enabled": false
     }
   ]
 }

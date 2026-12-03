@@ -4,9 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       renovate_ref:
-        description: Branch or commit of msasaki666/renovate to run
+        description: Branch or commit of the Renovate repo to run
         required: false
         default: feat/apko-manager
+      renovate_repo:
+        description: GitHub repo to build Renovate from (e.g. renovatebot/renovate)
+        required: false
+        default: msasaki666/renovate
   schedule:
     - cron: "0 6 * * 1"
 
@@ -25,10 +29,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - name: Check out msasaki666/renovate
+      - name: Check out Renovate
         uses: actions/checkout@v4
         with:
-          repository: msasaki666/renovate
+          repository: ${{ inputs.renovate_repo || 'msasaki666/renovate' }}
           ref: ${{ inputs.renovate_ref || 'feat/apko-manager' }}
           path: renovate
 
