@@ -23,7 +23,7 @@ contents:
   packages:
     - alpine-baselayout
     - alpine-keys
-    - busybox=1.37.0-r0
+    - busybox=1.37.0-r15
 
 archs:
   - x86_64

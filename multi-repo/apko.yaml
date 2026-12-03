@@ -23,7 +23,7 @@ contents:
     - https://dl-cdn.alpinelinux.org/alpine/v3.21/community
   packages:
     - alpine-baselayout
-    - curl=8.14.1-r0
+    - curl=8.14.1-r3
 
 archs:
   - x86_64

@@ -5,8 +5,8 @@ contents:
     - https://packages.wolfi.dev/os
     - "@wolfi https://packages.wolfi.dev/os"
   packages:
-    - wolfi-baselayout
-    - ca-certificates-bundle
+    - wolfi-baselayout@wolfi
+    - ca-certificates-bundle@wolfi
     - curl=8.12.1-r0@wolfi
 
 archs:
