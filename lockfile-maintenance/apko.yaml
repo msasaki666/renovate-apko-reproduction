@@ -4,8 +4,9 @@ contents:
   repositories:
     - https://packages.wolfi.dev/os
   packages:
-    - wolfi-baselayout=20230201-r18
+    - wolfi-baselayout
     - ca-certificates-bundle
+    - bash=5.2.37-r33
 
 archs:
   - x86_64
