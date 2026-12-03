@@ -7,7 +7,7 @@ contents:
   packages:
     - wolfi-baselayout
     - ca-certificates-bundle
-    - bash@wolfi=5.2.37-r0
+    - bash@wolfi=5.3-r15
 
 archs:
   - x86_64
