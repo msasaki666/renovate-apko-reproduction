@@ -5,7 +5,8 @@ contents:
     - https://packages.wolfi.dev/os
   packages:
     - wolfi-baselayout
-    - ca-certificates-bundle=20241121-r1
+    - ca-certificates-bundle
+    - bash=5.2.37-r0
 
 archs:
   - x86_64
