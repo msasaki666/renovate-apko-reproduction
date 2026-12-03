@@ -3,6 +3,7 @@
   "github-actions": {
     "enabled": false
   },
+  "prHourlyLimit": 0,
   "packageRules": [
     {
       "matchFileNames": ["lockfile-maintenance/apko.yaml"],
