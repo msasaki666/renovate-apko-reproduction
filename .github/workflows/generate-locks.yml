@@ -56,12 +56,11 @@ jobs:
           else
             echo "OK no-lock has no lock file"
           fi
-          if python3 -c 'import json,sys; json.load(open("broken-lock/apko.lock.json"))'; then
-            echo "FAIL broken-lock/apko.lock.json became valid JSON"
+          python3 scripts/check-broken-lock.py
+          if [ "$?" -ne 0 ]; then
             fail=1
-          else
-            echo "OK broken-lock stayed invalid"
           fi
+          echo "lock step fail=${fail}"
           exit "$fail"
 
       - name: Commit lock files
