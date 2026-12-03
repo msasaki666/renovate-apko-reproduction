@@ -6,7 +6,7 @@ contents:
   packages:
     - wolfi-baselayout
     - ca-certificates-bundle
-    - php-8.3-pdo_snowflake=4.3.1-r0
+    - php-8.3-pdo_snowflake=4.3.1-r1
 
 archs:
   - x86_64
