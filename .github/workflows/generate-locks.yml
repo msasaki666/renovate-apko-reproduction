@@ -67,15 +67,16 @@ jobs:
           apko lock apko.yaml | tee /tmp/lock-root.log
           apko lock curl/apko.yaml | tee /tmp/lock-curl.log
 
-      - name: Upload locks and index dump
+      - name: Print lock files
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: apko-locks
-          path: |
-            apko.lock.json
-            curl/apko.lock.json
-            /tmp/index-versions.txt
-            /tmp/lock-root.log
-            /tmp/lock-curl.log
-          if-no-files-found: warn
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for path in (Path("apko.lock.json"), Path("curl/apko.lock.json")):
+              print(f"--- BEGIN {path} ---", flush=True)
+              if path.exists():
+                  print(path.read_text(), end="" if path.read_text().endswith("\n") else "\n", flush=True)
+              else:
+                  print("MISSING", flush=True)
+              print(f"--- END {path} ---", flush=True)
+          PY
