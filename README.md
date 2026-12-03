@@ -18,6 +18,8 @@ Each `apko.lock.json` was written by `apko lock` from apko 1.5.3. The root lock 
 
 Open the Actions tab and choose Run workflow. Set `renovate_ref` to test another branch or commit of the fork. The workflow also runs every Monday at 06:00 UTC.
 
+`renovate.json` disables the `github-actions` manager. The workflow file is the runner for this repository, and the default token cannot change files under `.github/workflows`.
+
 ## Results
 
 [This run](https://github.com/msasaki666/renovate-apko-reproduction/actions/runs/47022686358) finished successfully on 3 December 2026. It built fork commit `ac3876c` and called apko 1.5.3.
