@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "config": {
+    "name": "prefix-tag/apko.yaml"
+  },
+  "contents": {
+    "packages": [
+      {
+        "name": "bash",
+        "version": "5.2.37-r0"
+      }
+    ]
+  }
+}

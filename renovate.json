@@ -13,6 +13,10 @@
       "matchFileNames": ["min-age/apko.yaml"],
       "groupName": "min-age",
       "minimumReleaseAge": "30 days"
+    },
+    {
+      "matchFileNames": ["range-pin/apko.yaml"],
+      "rangeStrategy": "pin"
     }
   ]
 }

@@ -36,7 +36,15 @@ jobs:
             file-names/something.apko.yaml \
             rebase/apko.yaml \
             url-keyring/apko.yaml \
-            no-archs/apko.yaml
+            no-archs/apko.yaml \
+            tag-other-repo/apko.yaml \
+            unknown-tag/apko.yaml \
+            no-revision/apko.yaml \
+            prefix-tag/apko.yaml \
+            double-equal/apko.yaml \
+            arch-skew/apko.yaml \
+            range-pin/apko.yaml \
+            repo-kinds/apko.yaml
           do
             echo "::group::apko lock ${config}"
             apko lock "${config}"
@@ -81,7 +89,13 @@ jobs:
             file-names/apko.lock.json \
             file-names/something.apko.lock.json \
             rebase/apko.lock.json \
-            url-keyring/apko.lock.json
+            url-keyring/apko.lock.json \
+            tag-other-repo/apko.lock.json \
+            unknown-tag/apko.lock.json \
+            no-revision/apko.lock.json \
+            double-equal/apko.lock.json \
+            range-pin/apko.lock.json \
+            repo-kinds/apko.lock.json
           do
             if [ -f "$lock" ]; then
               git add "$lock"

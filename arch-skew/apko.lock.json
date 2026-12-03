@@ -1,0 +1,20 @@
+{
+  "version": "v1",
+  "config": {
+    "name": "arch-skew/apko.yaml"
+  },
+  "contents": {
+    "packages": [
+      {
+        "name": "php-8.3-pdo_snowflake",
+        "version": "4.3.1-r0",
+        "architecture": "x86_64"
+      },
+      {
+        "name": "php-8.3-pdo_snowflake",
+        "version": "4.3.1-r1",
+        "architecture": "aarch64"
+      }
+    ]
+  }
+}
