@@ -29,7 +29,14 @@ jobs:
             alpine/apko.yaml \
             lockfile-maintenance/apko.yaml \
             min-age/apko.yaml \
-            nested/deep/apko.yaml
+            nested/deep/apko.yaml \
+            multi-arch/apko.yaml \
+            version-constraints/apko.yaml \
+            file-names/apko.yml \
+            file-names/something.apko.yaml \
+            rebase/apko.yaml \
+            url-keyring/apko.yaml \
+            no-archs/apko.yaml
           do
             echo "::group::apko lock ${config}"
             apko lock "${config}"
@@ -49,6 +56,12 @@ jobs:
           else
             echo "OK no-lock has no lock file"
           fi
+          if python3 -c 'import json,sys; json.load(open("broken-lock/apko.lock.json"))'; then
+            echo "FAIL broken-lock/apko.lock.json became valid JSON"
+            fail=1
+          else
+            echo "OK broken-lock stayed invalid"
+          fi
           exit "$fail"
 
       - name: Commit lock files
@@ -63,7 +76,13 @@ jobs:
             alpine/apko.lock.json \
             lockfile-maintenance/apko.lock.json \
             min-age/apko.lock.json \
-            nested/deep/apko.lock.json
+            nested/deep/apko.lock.json \
+            multi-arch/apko.lock.json \
+            version-constraints/apko.lock.json \
+            file-names/apko.lock.json \
+            file-names/something.apko.lock.json \
+            rebase/apko.lock.json \
+            url-keyring/apko.lock.json
           do
             if [ -f "$lock" ]; then
               git add "$lock"
@@ -74,6 +93,6 @@ jobs:
             echo "No lock files to commit"
             exit 0
           fi
-          git commit -m "apko 1.5.3 でシナリオの lock を生成"
+          git commit -m "Regenerate scenario locks with apko 1.5.3"
           git push origin HEAD:main
           git log -1 --format='author=%an <%ae>'

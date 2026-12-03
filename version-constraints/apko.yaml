@@ -1,0 +1,16 @@
+contents:
+  keyring:
+    - https://packages.wolfi.dev/os/wolfi-signing.rsa.pub
+  repositories:
+    - https://packages.wolfi.dev/os
+  packages:
+    - wolfi-baselayout
+    - ca-certificates-bundle
+    - bash=5.2.37-r0
+    - curl>=8.12.1
+    - git~2.47
+    - jq<2
+
+archs:
+  - x86_64
+  - aarch64
