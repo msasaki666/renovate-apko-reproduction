@@ -17,3 +17,14 @@ Each `apko.lock.json` was written by `apko lock` from apko 1.5.3. The root lock 
 `.github/workflows/renovate.yml` checks out the fork, installs it with pnpm, builds it, installs apko 1.5.3 onto `PATH`, and runs `node dist/renovate.js`. `binarySource` is `global`, so Renovate calls that `apko` binary. Onboarding is disabled. `requireConfig` is `required`, and Renovate reads `renovate.json`. The workflow authenticates with `GITHUB_TOKEN`.
 
 Open the Actions tab and choose Run workflow. Set `renovate_ref` to test another branch or commit of the fork. The workflow also runs every Monday at 06:00 UTC.
+
+## Results
+
+[This run](https://github.com/msasaki666/renovate-apko-reproduction/actions/runs/47022686358) finished successfully on 3 December 2026. It built fork commit `ac3876c` and called apko 1.5.3.
+
+It opened two pull requests.
+
+- [Update bash APK package to v5.3-r15](https://github.com/msasaki666/renovate-apko-reproduction/pull/1) changes `bash=5.2.37-r0` to `bash=5.3-r15` in `apko.yaml`. The lock records `bash` `5.3-r15` for `x86_64` and for `aarch64`.
+- [Update curl APK package to v8.23.0-r5](https://github.com/msasaki666/renovate-apko-reproduction/pull/2) changes `curl=8.12.1-r0` to `curl=8.23.0-r5` in `curl/apko.yaml`. The lock records `curl` `8.23.0-r5` and `libcurl-openssl4` `8.23.0-r5` for both architectures. It drops `openssl-3.6-libcrypto` and `openssl-3.6-libssl` at `3.6.5-r7`, and adds `nghttp3` `1.19.0-r1` and `ngtcp2` `1.26.0-r1`, for both architectures.
+
+In the curl lock, `config.name` changes from `curl/apko.yaml` to `apko.yaml`. Renovate runs `apko lock apko.yaml` with the working directory set to `curl`.
