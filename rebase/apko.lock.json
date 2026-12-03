@@ -2,7 +2,7 @@
   "version": "v1",
   "config": {
     "name": "rebase/apko.yaml",
-    "checksum": "sha256-hdXTbIQ08p0V8e1nY7n9WVIPCtqb8jgljWhW9jAqxwA="
+    "checksum": "sha256-wI/pM84oaBf0GRgFWFHHiFcpsYwRCiQLNIRyfkeQiec="
   },
   "contents": {
     "keyring": [
