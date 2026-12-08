@@ -24,7 +24,7 @@ contents:
     - "@alpine https://dl-cdn.alpinelinux.org/alpine/v3.21/main"
   packages:
     - alpine-baselayout@alpine
-    - curl=8.14.1-r3@alpine
+    - curl=8.23.0-r5@alpine
 
 archs:
   - x86_64
