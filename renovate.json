@@ -26,8 +26,7 @@
     },
     {
       "matchFileNames": [
-        "dockerfile-range-pin/Dockerfile",
-        "dockerfile-apk-pin/Dockerfile"
+        "dockerfile-range-pin/Dockerfile"
       ],
       "matchDatasources": [
         "apk"
@@ -47,8 +46,7 @@
     },
     {
       "matchFileNames": [
-        "dockerfile-range-pin/Dockerfile",
-        "dockerfile-apk-pin/Dockerfile"
+        "dockerfile-range-pin/Dockerfile"
       ],
       "matchDatasources": [
         "docker"
